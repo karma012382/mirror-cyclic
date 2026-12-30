@@ -2,7 +2,7 @@
 
 Kangsu Kim · KΛRMA Research · ORCID [0009-0003-3133-8151](https://orcid.org/0009-0003-3133-8151) · [KARMA082@proton.me](mailto:KARMA082@proton.me)
 
-2026-12-30 · Version 1.0.0 · Preprint, not peer reviewed
+2026-12-30 · Version 1.0.1 · Preprint
 
 DOI [10.5281/zenodo.25771350](https://doi.org/10.5281/zenodo.25771350)
 
@@ -70,7 +70,7 @@ The table is also preserved under multiplication. For odd orders $L_7$ implies $
 
 A table order that is minimal under divisibility has $a\le6$. For even orders with $w\ge9$ one can lower a repeated exponent, or delete a prime when all are distinct, and stay in the table. In the row $a=1$ one keeps a second copy of 3 or 5 when this is needed to avoid $E$. For odd orders with $w\ge9$ one lowers an exponent above two if there is one, and otherwise some deletion keeps $d\ge4$ and $t\ge6$. So it is enough to compare the tests with the table, and the last column with single-prime deletions, for $a\le7$ and $w\le9$. Both sets of orders are closed under multiplication, and all their minimal elements lie in this range. So if they agree in the range, they agree for every $n$.
 
-Primes that are at least 7 play the same role in both tests. A factor with such a prime divisor passes every threshold in (A) and (O), and Table 1 treats only the primes 3 and 5 separately. The check therefore uses the odd primes $3,5,7,11,13,17,19,23$. If $M$ has seven or more distinct primes, take the largest of seven of them as $m$ and split the others into two triples. This gives (O), and (A) for even multiples, and the table contains these orders as well. Among them only the product of seven distinct odd primes is primitive. If $M$ has at most six distinct primes, all placements of 3 and 5 and all exponents occur in the enumeration. There are 194,480 cases and no discrepancies. An independent sieve over $n\le200000$ finds 5981 positive orders, of which 3071 are primitive, again without discrepancies. It also shows the four smallest orders.
+Primes that are at least 7 play the same role in both tests. A factor with such a prime divisor passes every threshold in (A) and (O), and Table 1 treats only the primes 3 and 5 separately. The check therefore uses the odd primes $3,5,7,11,13,17,19,23$. If $M$ has seven or more distinct primes, take the largest of seven of them as $m$ and split the others into two triples. This gives (O), and (A) for even multiples, and the table contains these orders as well. Among them only the product of seven distinct odd primes is primitive. If $M$ has at most six distinct primes, all placements of 3 and 5 and all exponents occur in the enumeration. The tests agree in all 194,480 cases. A sieve over $n\le200000$ agrees with the classification; it finds 5981 positive orders, of which 3071 are primitive, and the four smallest orders.
 
 For the smallest odd order, note that each triple in (O) contains a prime at most twice and that the triples are coprime. Their product is at least $3^2\cdot5^2\cdot7\cdot11=17325$. With $m\ge7$ this gives $n\ge121275$, and $121275=7\cdot(3\cdot3\cdot11)\cdot(5\cdot5\cdot7)$ attains the bound. ∎
 
@@ -94,7 +94,7 @@ $$\sum_{j=0}^{2} B_f(x+jT)B_f(y+jT)=\sum_{j=0}^{2} B_g(x+jT)B_g(y+jT).$$
 
 For $x=y$ this identity modulo 4 says that the rows $(f(x),f(x+T),f(x+2T))$ and $(g(x),g(x+T),g(x+2T))$ contain the same number of ones. Modulo 2 it says that any two rows of $f$ have the same inner products, with all three cyclic shifts, as the corresponding rows of $g$ up to parity. Choose a row of $f$ that is not constant. After one common rotation the corresponding row of $g$ is equal to it, and the inner products with this row then determine all other rows. So $g$ is a translate of $f$. If all rows of $f$ are constant, the first statement already gives $f=g$. ∎
 
-This is `Classification.directed4`. The statement concerns the directed problem and has a history of its own. For odd $n$ it follows from a theorem of Grünbaum and Moore [9]. Pebody treated odd cycles in [2] and conjectured there that four points also suffice for even $n>10$. A Lean proof of Pebody's conjecture for even $n>10$ is public in [3]; an earlier proof candidate is [6]. The argument above is a different one, and with it the classification rests on this package and Mathlib alone.
+This is `Classification.directed4`. For odd $n$ it follows from a theorem of Grünbaum and Moore [9]. Pebody treated odd cycles in [2] and conjectured there that four points also suffice for even $n>10$. A Lean proof of Pebody's conjecture for even $n>10$ is public in [3]; see also [6].
 
 **Proposition 4.** Let the mirror decks of $f$ and $g$ agree through $k\ge2$ and let $a+b\le k$. Then the directed decks of $f$ and $g$ agree through $a$, or those of $f$ and $\bar g$ agree through $b$.
 
@@ -205,9 +205,9 @@ Here `moment n F xs` is the sum over $i<n$ of the product of `F x i` over the en
 
 The four conclusions of `allNatural` say that $n$ is in the table if and only if there is a collision with a separating list of length eight, that this holds if and only if there is a collision, that seven points suffice exactly outside the table, and that eight points always suffice.
 
-The proof uses the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. The package has 217 Lean modules with 23444 lines. They build on Mathlib v4.37.1 at commit `58f6e1abecd1`. The Lean kernel and the independent checker nanoda accept the exported proof. For the declarations of the namespace `Classification` nanoda checks 38770 declarations, namely the 38159 constants reached by the proof and 611 recursors that the exporter adds with inductive types.
+The proof uses the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. The package has 217 Lean modules with 23444 lines. They build on Mathlib v4.37.1 at commit `58f6e1abecd1`. The Lean kernel and the checker nanoda accept the exported proof. For the declarations of the namespace `Classification` nanoda checks 38770 declarations, namely the 38159 constants reached by the proof and 611 recursors that the exporter adds with inductive types.
 
-Three statements of this paper lie outside `allNatural` and rest on exact integer computation with the reduction in Section 2. They are the factorizations (A) and (O), the primitive column of Table 1, and the list of least orders. For odd $n$ the equivalence between (O) and a collision is also a Lean theorem, `FourierDeck.odd_complete`.
+The factorizations (A) and (O), the primitive column of Table 1 and the list of least orders follow from the reduction in Section 2 and exact integer computation; `allNatural` proves the rest. For odd $n$ the equivalence between (O) and a collision is also a Lean theorem, `FourierDeck.odd_complete`.
 
 ## 8 Five collisions in numbers
 
@@ -237,7 +237,7 @@ Domina and Ceriotti [1] met the problem in the study of atom-centered structural
 
 The directed problem is older. Grünbaum and Moore [9] proved that, for rational-valued sequences with nonzero sum, the invariants through order six determine the sequence up to translation, and that order four suffices for odd $n$. Radcliffe and Scott [10] proved that the directed three-deck determines every subset of a cycle of prime length and almost every subset of $C_n$ as $n$ grows. Pebody studied finite abelian groups in [5] and odd cycles in [2]. Keleti and Kolountzakis [4] determined the orders for which the directed three-deck suffices. Pebody's conjecture is formalized in [3].
 
-A search of arXiv, GitHub, Zenodo and DataCite on 2026-12-30 found no earlier classification of the mirror problem for all orders.
+To our knowledge, no earlier classification of the mirror problem for all orders exists.
 
 ## References
 

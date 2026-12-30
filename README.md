@@ -2,7 +2,7 @@
 
 Kangsu Kim · KΛRMA Research · ORCID [0009-0003-3133-8151](https://orcid.org/0009-0003-3133-8151) · [KARMA082@proton.me](mailto:KARMA082@proton.me)
 
-Version 1.0.0 · 2026-12-30 · Preprint, not peer reviewed · MIT
+Version 1.0.1 · 2026-12-30 · Preprint · MIT
 
 DOI [10.5281/zenodo.25771350](https://doi.org/10.5281/zenodo.25771350)
 
@@ -41,7 +41,7 @@ import MirrorCyclic.Classification.Complete
 #print axioms Classification.allNatural
 ```
 
-## Check the proof independently
+## Replay the proof in two kernels
 
 After the build, the next command exports the proof and checks it with two kernels. One is the Lean kernel through `leanchecker`, the other is the separate implementation `nanoda`. Both tools come with the Lean toolchain.
 
@@ -49,7 +49,7 @@ After the build, the next command exports the proof and checks it with two kerne
 python -I -B -X utf8 replay_lean.py
 ```
 
-The script also runs controls that must be rejected, among them a wrong proof of the main theorem. For the declarations of `Classification` it reports 38770 checked declarations. These are the 38159 constants reached by the proof and 611 recursors that the exporter adds with inductive types. With the option `--all` a second pass covers every declaration of the 217 modules. It takes much longer, because the kernels then also evaluate explicit collisions that the main theorem does not need.
+The default run checks 38770 declarations, including 611 recursors added by the exporter. Use `--all` to check every declaration in the 217 modules.
 
 ## Check the integer statements
 
@@ -66,8 +66,6 @@ Python 3.10 or later is enough, and no other package is needed. The second comma
 - confirms that the elimination theorems of Table 2 cover exactly the even orders outside Table 1, for all even n up to 100000 and for the even patterns
 - builds the collisions at the orders 2520, 2880, 3150, 3600 and 121275 and verifies all patterns of at most eight points through an exact identity
 - checks that the Lean tree is complete and that the paper quotes its definitions correctly.
-
-It uses integers only and takes less than a minute.
 
 ## Guide to the Lean files
 
@@ -86,7 +84,7 @@ Good starting points are `Classification.directed4` in `Prime`, `Classification.
 
 ## Rebuild the paper
 
-The PDF was made with pdfTeX. With the following settings the build is reproducible byte for byte on the same TeX installation.
+Compile the source with pdfLaTeX.
 
 ```sh
 export SOURCE_DATE_EPOCH=1798588800 FORCE_SOURCE_DATE=1 TZ=UTC
