@@ -96,3 +96,5 @@ for pass in 1 2 3; do pdflatex -no-shell-escape -interaction=nonstopmode -halt-o
 Please cite the DOI [10.5281/zenodo.25771350](https://doi.org/10.5281/zenodo.25771350). The file [CITATION.cff](CITATION.cff) has the full metadata. The code and the paper are released under the [MIT License](LICENSE).
 
 Large language models (Claude Opus, Gemini, and GPT/Codex) were used in proof search, exact-integer verification, Lean 4 formalization, and drafting. KΛRMA Research directed the research, set the verification standards, reviewed all results, and takes full responsibility for the content.
+
+If you build on these results, please cite this release and let us know: https://thebenchmarque.com/karma-research#krForm
