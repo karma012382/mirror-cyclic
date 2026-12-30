@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Please cite this work using the metadata below."
+type: software
+title: "When do cyclic mirror decks require eight points?"
+authors:
+  - family-names: "Kim"
+    given-names: "Kangsu"
+    affiliation: "KΛRMA Research"
+    orcid: "https://orcid.org/0009-0003-3133-8151"
+    email: "KARMA082@proton.me"
+version: "1.0.0"
+doi: "10.5281/zenodo.25771350"
+date-released: 2026-12-30
+license: MIT
+abstract: >-
+  For every n, this work determines how many points a pattern must have before the mirror deck of a binary word
+  of length n fixes the word up to rotation and reflection. Eight points always suffice, and an explicit table
+  lists the orders for which seven do not. The classification is proved in Lean 4 with Mathlib for all n at least one.
+  Large language models (Claude Opus, Gemini, and GPT/Codex) were used in proof search, exact-integer verification,
+  Lean 4 formalization, and drafting. KΛRMA Research directed the research, set the verification standards, reviewed
+  all results, and takes full responsibility for the content.

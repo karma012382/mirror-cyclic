@@ -1,0 +1,72 @@
+{
+  "title": "When do cyclic mirror decks require eight points?",
+  "upload_type": "software",
+  "doi": "10.5281/zenodo.25771350",
+  "description": "<p>Kangsu Kim, KΛRMA Research. Contact KARMA082@proton.me.</p><p>For every n, this work determines how many points a pattern must have before the mirror deck of a binary word of length n fixes the word up to rotation and reflection. Eight points always suffice, and an explicit table lists the orders for which seven do not. The classification is proved in Lean 4 with Mathlib for all n at least one. The package contains the paper, 217 Lean modules and an exact integer program for the arithmetic statements and the examples.</p><p>Large language models (Claude Opus, Gemini, and GPT/Codex) were used in proof search, exact-integer verification, Lean 4 formalization, and drafting. KΛRMA Research directed the research, set the verification standards, reviewed all results, and takes full responsibility for the content.</p>",
+  "creators": [
+    {
+      "name": "Kim, Kangsu",
+      "affiliation": "KΛRMA Research",
+      "orcid": "0009-0003-3133-8151"
+    }
+  ],
+  "keywords": [
+    "k-deck",
+    "mirror deck",
+    "cyclic groups",
+    "necklace reconstruction",
+    "triple correlation",
+    "Lean 4",
+    "Mathlib"
+  ],
+  "version": "1.0.0",
+  "publication_date": "2026-12-30",
+  "license": "MIT",
+  "related_identifiers": [
+    {
+      "scheme": "arxiv",
+      "identifier": "2607.26984v2",
+      "relation": "cites"
+    },
+    {
+      "scheme": "doi",
+      "identifier": "10.1017/S0963548306007875",
+      "relation": "cites"
+    },
+    {
+      "scheme": "url",
+      "identifier": "https://github.com/MatlabMonkey/pebody-conjecture-lean/tree/c22f55f3273291dcfa0747d3aacaddbf7ced3491",
+      "relation": "cites"
+    },
+    {
+      "scheme": "arxiv",
+      "identifier": "math/0603415",
+      "relation": "cites"
+    },
+    {
+      "scheme": "doi",
+      "identifier": "10.1017/S0963548303005807",
+      "relation": "cites"
+    },
+    {
+      "scheme": "url",
+      "identifier": "https://hexagonmath.org/2610.00616v1",
+      "relation": "cites"
+    },
+    {
+      "scheme": "doi",
+      "identifier": "10.1080/17459737.2011.608820",
+      "relation": "cites"
+    },
+    {
+      "scheme": "doi",
+      "identifier": "10.1107/s0108767394009827",
+      "relation": "cites"
+    },
+    {
+      "scheme": "doi",
+      "identifier": "10.1006/jcta.1998.2870",
+      "relation": "cites"
+    }
+  ]
+}

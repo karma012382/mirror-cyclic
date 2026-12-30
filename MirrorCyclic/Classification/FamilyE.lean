@@ -1,0 +1,70 @@
+import MirrorCyclic.Classification.TallDy
+set_option autoImplicit false
+set_option maxHeartbeats 800000
+set_option maxRecDepth 3200
+set_option linter.unusedSectionVars false
+noncomputable section
+namespace Classification
+open FourierDeck Finset IsCyclotomicExtension
+attribute [local instance 2000] CyclotomicField.algebra
+variable {n : ℕ} [NeZero n] {p q i j b m : ℕ} {f g : Word n} {x y z t : ZMod n}
+
+variable {h : Word n} {r s t' M : ℕ}
+theorem tinyDyadic (e : Exchange f g h) (a : Fail f g p i x) (d : Fail f h 2 j y)
+    (D : Trio n s t' r) (sp : n.factorization s≤2) (sq : n.factorization t'≤1)
+    (sr : n.factorization r≤1) (cap : n.factorization 2≤3) (bf : Binary f) (bh : Binary h) : False := by
+  rcases D.two _ a.pr a.dv (noSame e a d) with h|h|h
+  · subst p
+    by_cases ne : i=1
+    · subst i;exact tallDy e a d D sq sr sp cap bf bh
+    exact topTrio e a d D (by have := a.pos;omega) sr (by omega) cap bf bh (.inr sq)
+  · subst p;exact topTrio e a d D.flip (sq.trans a.pos) sr sp cap bf bh (.inl (a.one sq))
+  subst p;exact topTrio e a d D.swap.flip (sr.trans a.pos) sq sp cap bf bh (.inl (a.one sr))
+
+theorem tinyTrio (e : Exchange f g h) (a : Fail f g p i x) (d : Fail f h q j y)
+    (D : Trio n s t' r) (sp : n.factorization s≤2) (sq : n.factorization t'≤1)
+    (sr : n.factorization r≤1) (cap : n.factorization 2≤3) (q3 : t'=3 ∨ t'=5) (r3 : r=3 ∨ r=5) (eq : n=2^3*M) (od : Odd M)
+    (bf : Binary f) (bg : Binary g) (bh : Binary h) : False := by
+  by_cases p2 : p=2
+  · subst p;exact tinyDyadic e.rev d a D sp sq sr cap bf bg
+  by_cases q2 : q=2
+  · subst q;exact tinyDyadic e a d D sp sq sr cap bf bh
+  have aux {p q r i j : ℕ} {g h : Word n} {x y : ZMod n}
+      (e : Exchange f g h) (a : Fail f g p i x) (d : Fail f h q j y)
+      (D : Trio n p q r) (sp : n.factorization p≤2) (sq : n.factorization q≤1)
+      (sr : n.factorization r≤1) (tiny : q=3 ∨ q=5) (bh : Binary h) : False := by
+    obtain rfl := d.one sq
+    by_cases h : i=1
+    · subst i;exact tinyOdd e a d D sp sq sr cap tiny bf bh eq od
+    exact exactThree e a d D (by have := a.pos;omega) sq (.inr sr)
+  have ne := noSame e a d
+  rcases D.two _ a.pr a.dv p2 with h|h|h <;> subst p <;>
+    rcases D.two _ d.pr d.dv q2 with h|h|h <;> subst q <;> try contradiction
+  · exact aux e a d D sp sq sr q3 bh
+  · exact aux e a d D.swap sp sr sq r3 bh
+  · exact aux e.rev d a D sp sq sr q3 bg
+  · exact exactThree e a d D.flip.swap (sq.trans a.pos) (sr.trans d.pos) (.inl ⟨a.one sq,d.one sr⟩)
+  · exact aux e.rev d a D.swap sp sr sq r3 bg
+  exact exactThree e a d D.swap.flip.swap (sr.trans a.pos) (sq.trans d.pos) (.inl ⟨a.one sr,d.one sq⟩)
+
+omit [NeZero n] in
+theorem familyE (D : Trio n p q r) (sp : n.factorization p≤2) (sq : n.factorization q≤1)
+    (sr : n.factorization r≤1) (cap : n.factorization 2≤3)
+    (q3 : q=3 ∨ q=5) (r3 : r=3 ∨ r=5) (hn : 0<n) (X Y : Fin n → Bool) (e : Construction.Same7 hn X Y) : Construction.Cong hn X Y := by
+  have : NeZero n := ⟨hn.ne'⟩
+  by_cases small : n.factorization 2≤2
+  · exact fourDouble D sp sq sr small hn X Y e
+  obtain ⟨b,M,od,eq⟩ := Nat.exists_eq_two_pow_mul_odd hn.ne'
+  have b2 : b=3 := by
+    have o := Nat.odd_iff.mp od
+    have hf : n.factorization 2=b := by
+      rw [eq,Nat.factorization_mul (by positivity) (by omega),Nat.prime_two.factorization_pow,
+        add_apply,Finsupp.single_eq_same,Nat.factorization_eq_zero_of_not_dvd (by omega),Nat.add_zero]
+    omega
+  subst b
+  by_contra bad
+  obtain ⟨_,_,_,_,_,_,_,_,_,bf,bg,bh,E,a,d⟩ := from7 hn X Y e bad
+  exact tinyTrio E a d D sp sq sr cap q3 r3 eq od bf bg bh
+
+
+end Classification
